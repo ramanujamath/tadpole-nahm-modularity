@@ -17,7 +17,7 @@ For the tadpole matrix $T_r$, the paper studies the rational shifts $(B,C)$ for 
 |---|---|---|
 | `paper/` | LaTeX sources (`main.tex` and section files), the compiled PDF and the cover letter | n/a |
 | `computations/elimination/` | Exact cusp polynomials and finite-field eliminations behind Theorem 3.1 (rank 2) and Theorem 3.5 (rank 6) | **yes** |
-| `computations/author_data/` | Certificates and data for ranks 3, 4, 5, 7 and 9 and for the companions k = 3,…,6 (see the README there) | **yes** |
+| `computations/author_data/` | Obstruction polynomials, certificates and exact verifiers for ranks 3, 4, 5, 7 and 9, and the companion certificates k = 3,…,6 (see the README there) | **yes** |
 | `supplementary/` | Independent checks and numerical evidence. Not cited in the paper and not needed for any proof | no |
 | `notes/` | Working notes from the revision | no |
 
@@ -48,7 +48,8 @@ python3 find_rank6_zeros.py 2 3   # rank 6: the nine rational zeros, confirmed e
 
 ## Requirements
 - Python ≥ 3.10 and NumPy.
-- No computer algebra system is needed for the files in this repository. The rank 7 and 9 computations in `computations/author_data/` use Singular and msolve.
+- `python-flint` for the verifiers in `computations/author_data/`.
+- No computer algebra system is needed to verify. The finite-field computations in ranks 7 and 9 were run with Singular and msolve; their inputs and outputs are stored, and the verifiers check them.
 
 ## Citation
 

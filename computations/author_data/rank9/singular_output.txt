@@ -1,0 +1,10 @@
+vdim(I mod p) = 15
+vdim(J mod p) = 15
+J in I: 1
+I in J: 1
+reduced std(I) = std(J): 1
+top parts: dim = 0, vdim = 1432
+first Hilbert series of the top-part ideal:
+1,0,-4,-5,1,20,26,-5,657,-4720,12024,-15695,11159,-3652,-206,505,-106,0
+second Hilbert series (h-vector):
+1,9,41,124,271,431,449,106,0
