@@ -74,7 +74,10 @@ Step 2 is exact over $\mathbb Q$, so Lemma 2.3 and step 5 give $I=J$ over $\math
 
 ## Companion certificates, k = 3, …, 6 (Section 6.2)
 
-Still to be added: `companions/uniform_k3_certificate.json`, `uniform_k4_certificate.json`, `uniform_k5_{zero,half}_certificate.json` and `uniform_k6_{zero,half}_certificate.json`, with the verifier `companions/verify_companions.py`.
+These are in `companions/`; see `companions/README.md`.
+
+- **k = 3:** `uniform_k3_certificate.json` is present and verified exactly by `companions/verify_companions.py`. It carries the multiplier $D_{3,v}=1-q$, where the paper says $D=1$; the README there explains why the proof is unaffected.
+- **k = 4, 5, 6:** not yet found. The README records what was searched and how to continue.
 
 ## Other files
 
