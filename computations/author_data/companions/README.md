@@ -2,55 +2,88 @@
 
 ## Status
 
-| File | Status |
-|---|---|
-| `uniform_k3_certificate.json` | **present, verified**, u generic |
-| `uniform_k4_certificate.json` | missing |
-| `uniform_k5_zero_certificate.json`, `uniform_k5_half_certificate.json` | missing |
-| `uniform_k6_zero_certificate.json`, `uniform_k6_half_certificate.json` | missing |
+| File | $u$ | Multiplier $D_{k,v}(w)$ | Status |
+|---|---|---|---|
+| `uniform_k3_certificate.json` | generic | $1-w^2$ | present, verified |
+| `uniform_k4_zero_certificate.json` | $1$ ($v=0$) | degree 17: $(w+1)^2(w^5+2w^4-w-1)^3$ | present, verified |
+| `uniform_k4_half_certificate.json` | $w$ ($v=\tfrac12$) | degree 20 | present, verified |
+| `uniform_k5_zero_certificate.json` | $1$ | degree 25 | present, verified |
+| `uniform_k5_half_certificate.json` | $w$ | degree 42 | present, verified |
+| `uniform_k6_zero_certificate.json`, `uniform_k6_half_certificate.json` | $1$, $w$ | | **missing** (see below) |
 
 ```bash
-python3 verify_companions.py     # verifies every uniform_k*_certificate.json present (under a second for k = 3)
+python3 verify_companions.py     # verifies every uniform_k*_certificate.json present (about 10 s in total)
 ```
 
-`verify_companions.py` expands $\sum_i\mathcal T_iP_i$ in $\mathbb Z[w^{\pm1},u^{\pm1},a_0^{\pm1},\dots,a_{2k}^{\pm1}]$ and compares it with $D_{k,v}(w)$ times the bracket in (6.4). The operators and the target are implemented in `companion_ops.py`. As a control, the same code reproduces the printed $k=2$ certificate (6.2) exactly. Changing a single coefficient or the multiplier makes the check fail.
+`verify_companions.py` expands $\sum_i\mathcal T_iP_i$ in $\mathbb Z[w^{\pm1},u^{\pm1},a_0^{\pm1},\dots,a_{2k}^{\pm1}]$. It compares the result with $D_{k,v}(w)$ times the bracket in (6.4), with $u$ left free or specialized to $1$ or $w$, and checks that $D_{k,v}\neq0$. The operators and the target are in `companion_ops.py`.
+
+As a control, the same code reproduces the printed $k=2$ certificate (6.2) exactly. Changing a single coefficient or the multiplier makes the check fail.
 
 ### File format
 
 Each file has the following fields:
 
 - `k`;
-- `u`: `"generic"`, `"1"` ($v=0$) or `"w"` ($v=\tfrac12$);
-- `target_multiplier`: the polynomial $D_{k,v}$, as a list of `[[w_exp, u_exp], int]`;
+- `u`: `"generic"`, `"1"` or `"w"`;
+- `target_multiplier`: a list of `[[w_exp, u_exp], int]`;
 - `entries`: lists `[i, alpha, coefficient]`, where `coefficient` is a list of `[[w_exp, u_exp], int]`. An entry contributes $c(w,u)\prod_h a_h^{\alpha_h}$ to $P_i$. Here $q=w^2$.
 
-## The k = 3 certificate needs D = 1 − q, not D = 1
+## Differences from the text of Lemma 6.4
 
-The paper says that $D_{k,v}=1$ for $k=3,4,5$. The certificate here satisfies (6.4) with $D_{3,v}=1-q$, for $u$ an independent indeterminate. Its coefficients are Laurent polynomials in $w,u$ with integer coefficients of absolute value at most 9.
+These are small changes to the paper; none of them affects a theorem.
 
-The proof of Lemma 6.4 is unaffected. Since $1-q\neq0$ for $|q|<1$, the cancellation step already written for $k=6$ applies verbatim.
+1. **Nontrivial multipliers.** The proof says $D_{k,v}=1$ for $k=3,4,5$. Every certificate here carries a nonzero multiplier $D_{k,v}(w)$; they are listed in the status table above. The proof's own argument for $k=6$ (cancel $D_{k,v}$ off its zero set, then apply the identity theorem) applies verbatim.
 
-A certificate with $D=1$ probably exists: the linear system stays solvable at $w=\pm1$. Finding one requires choosing the solution differently. The one here is the unique solution on a support of 1405 monomials, and its only non-monomial denominator is $1-q$.
+   **Suggested wording:** "each file specifies, in its field `target_multiplier`, a nonzero polynomial $D_{k,v}(w)$."
+2. **k = 4 is certified only at v ∈ {0, ½}.** The lemma states $k=4$ for every $v\in\mathbb Q$, but the certificates here are at $u=1$ and $u=w$ only. A generic-$u$ certificate on the support found has denominators involving $u$, for example $(w+u)^2$.
 
-**Suggested change to the paper:** in the proof of Lemma 6.4, replace "Set $D_{k,v}=1$ for $k=3,4,5$" by "For $k=3$ the file also specifies $D_{3,v}=1-q$", or by a statement covering every file that carries a `target_multiplier`.
+   This is all the paper needs. The proof of Theorem 6.3 uses the lemma only at $v=0$ and $v=\frac12$, and Theorem 7.6 uses $u=1$.
 
-## How the k = 3 certificate was found (`search/`)
+   **Suggested change:** state Lemma 6.4 for $k=3$ with $v\in\mathbb Q$, and for $k=4,5,6$ with $v\in\{0,\frac12\}$. Rename the file references accordingly: `uniform_k4_zero/half_certificate.json`.
 
-1. **Numerical search.** Solve (6.4) modulo $p=2^{31}-1$ at random numerical $(w,u)$, with $P_i$ supported in a box: $a_0$ exponent ≤ 1, other exponents ≤ E, total degree ≤ D. The tools are `search.py` (Python) and `ech.c` (the same algorithm in C). For $k=3$ the box $(E,D)=(4,8)$ has 24282 unknowns and contains a solution.
-2. **Shrinking the support.** `shrink.py` reduces the support to 1405 linearly independent columns, so the solution on it is unique.
-3. **Exact reconstruction.** `recon.py` evaluates that solution on a grid of $(w,u)$ and interpolates in $w$ and then $u$, modulo three primes. It checks the result at off-grid points and lifts by CRT. All three primes agree, and the coefficients are single-digit integers.
-4. **Export.** `export_json.py` writes the JSON file, which `verify_companions.py` then checks exactly. The verification is independent of steps 1–3.
+## k = 6: found numerically, not yet produced exactly
 
-## k = 4, 5, 6: not yet found
+**Numerical solution at u = 1.** A solution modulo $p=2^{31}-1$ exists at $u=1$. The search uses the per-operator box `opsup2.py` with degree allowance $i+5$, which has 3,193,574 unknowns. The C solver finds it in about 2.5 h, using 3.4 GB.
 
-**k = 4.** The boxes $(E,D)=(3,10)$, $(4,9)$ and $(3,11)$, with 282080, 255200 and 397728 unknowns, contain **no** solution. The box $(4,10)$ has 430720 unknowns. Its elimination did not finish in the time available on this machine (2 cores); the sparse elimination slows down badly in the columns of the last operators. A solution would then need the same two-variable reconstruction as $k=3$.
+**Support.** The solution's support has 111,245 monomials, and they are linearly independent, so the solution on that support is unique. The support is saved in `search/k6_zero_support.txt.xz`.
 
-**k = 5 and 6.** These have 11 and 13 tail variables. Boxes of the corresponding size have millions of unknowns, which is beyond this approach without a much larger machine or a better solver (structured Gaussian elimination, or block Wiedemann).
+**Multiplier.** The multiplier $D_{6,0}(w)$ was determined exactly: degree 91, divisible by $w^5$, coefficients up to about $6\cdot10^9$, stable over four primes. It is saved in `search/k6_zero_denominator.json`.
 
-**What depends on these files.**
+**Why the exact certificate was not produced.** It would have about $10^5$ entries, each a polynomial in $w$ of degree up to about 240 with large integer coefficients. That is tens of millions of terms, and several hundred MB of JSON. This exceeds:
 
-- Theorem 3.8 (rank 9) uses the companions with $k\le4$, so it needs `uniform_k4_certificate.json`.
-- Corollary 3.7 (rank 7) uses $k\le3$, which is covered.
-- $k=5,6$ enter only Theorem 6.3 and Theorem 7.6 for ranks $2m+1\ge11$ and $2m\ge12$.
+- what this machine can reconstruct (2 cores, 8 GB);
+- GitHub's 100 MB per-file limit;
+- the in-memory verifier.
 
-**The original files.** If you still have the files from the original computation, place them here under the names above and run `verify_companions.py`. It checks them in the same way, including `target_multiplier` for $k=6$.
+**What it needs.** A streaming verifier that works one tail monomial at a time, as the paper describes for $k=6$, and an archive such as Zenodo for the data.
+
+**u = w.** The search at $u=w$ was not completed.
+
+**To finish k = 6** on a larger machine:
+
+1. Run `search/opsup2.py 6 5 k6.sup`.
+2. Run `ech 6 0 0 0 12345 1 2147483647 k6.sup` and the same with `u = w`.
+3. Shrink the support, then run `search/recon_big.py` with 340 points (N = NY = 340).
+4. Write the result in the format above and verify it.
+
+**What depends on k = 6.** Only Theorem 6.3 for $k=6$ (odd ranks $\ge13$) and Theorem 7.6 for $k=6$ (even ranks $\ge14$). None of the classifications in Section 3 use it.
+
+## How the certificates were found (`search/`)
+
+1. **Numerical search.** Solve (6.4) modulo $p$ at numerical $w$, and at $u=1$, $u=w$ or numerical $u$, with each $P_i$ supported in a box. The solvers are `ech.c` (C, sparse column echelon) and `search.py` (the same algorithm in Python).
+
+   The boxes for $k\ge4$ come from `opsup2.py`. For operator $i$, the exponents are ≤ 2 except:
+
+   - 0 at position $i$;
+   - ≤ 1 at positions $i\pm1$;
+   - ≤ 1 for $a_0$;
+   - a growing cap on $a_{2k}$.
+
+   The total degree is at most $i+4$, or $i+5$ for $k=6$. This pattern was read off the $k=3,4,5$ solutions.
+2. **Shrinking the support.** The support is reduced to linearly independent columns, so the solution on it is unique.
+3. **Exact reconstruction.**
+   - The scripts are `recon.py` (generic $u$, 2-D interpolation), `recon_fast.py` and `recon_big.py` ($u=1$ or $w$).
+   - Evaluate the solution at many $w$ modulo several primes.
+   - Find the common denominator $D(w)$ by rational reconstruction.
+   - Interpolate $y=Dx$, and lift by CRT with rational reconstruction until the result is stable.
+4. **Export and verification.** `export_json.py` and `export_spec.py` write the JSON files, which `verify_companions.py` then checks exactly. The verification is independent of steps 1–3.

@@ -1,6 +1,6 @@
-// Same algorithm as search.py in C (about 13x faster). Build: gcc -O2 -o ech ech.c
-// k=3: ./ech 3 4 8 1 12345 6789 2147483647  finds a solution in 2 s (support 1405).
-// k=4: boxes (E,D) = (3,10), (4,9), (3,11) have no solution; (4,10) has 430720 unknowns.
+// Sparse incremental column echelon mod p for identity (6.4). Build: gcc -O2 -o ech ech.c
+// usage: ech k E D a0max w u p [supportfile]   (u = 1 for v = 0; u = w for v = 1/2)
+// With a support file (from opsup2.py) the box arguments are ignored. Set REV=1 to process operators in reverse order.
 // Sparse incremental column echelon mod p for the companion systems (same algorithm as search.py).
 // usage: ech k E D a0max w u p [supportfile]
 // box: a_0 in [0,a0max], others in [0,E], total degree <= D; or read support list from file.
@@ -56,7 +56,7 @@ static void reduce(Vec*v,Comb*cb,int addbasis,int sign){
 int main(int argc,char**argv){K=atoi(argv[1]);int E=atoi(argv[2]),D=atoi(argv[3]),a0=atoi(argv[4]);W=strtoull(argv[5],0,10);U=strtoull(argv[6],0,10);P=strtoull(argv[7],0,10);N=2*K+1;Q=mulm(W,W);
  int b[16];
  if(argc>8){FILE*f=fopen(argv[8],"r");int i;while(fscanf(f,"%d",&i)==1){for(int t=0;t<N;t++)fscanf(f,"%d",&b[t]);addcol(i,b);}fclose(f);}
- else{ for(int i=1;i<=2*K;i++){ memset(b,0,sizeof b); // odometer
+ else{ for(int ii=1;ii<=2*K;ii++){ int i=getenv("REV")?2*K+1-ii:ii; memset(b,0,sizeof b); // odometer
    while(1){int s=0;for(int t=0;t<N;t++)s+=b[t]; if(s<=D) addcol(i,b);
     int t=N-1; while(t>=0){int mx=t==0?a0:E; if(b[t]<mx){b[t]++;break;} b[t]=0;t--;} if(t<0)break;}}}
  hcap=1;while(hcap<(u64)ncols*4)hcap<<=1; hk=calloc(hcap,8);hv=calloc(hcap,4);
