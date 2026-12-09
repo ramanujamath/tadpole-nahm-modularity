@@ -1,0 +1,41 @@
+{
+ "rank": 2,
+ "description": "the rational zeros (B) of the obstructions, with C = C_0(B); Theorem 3.1",
+ "zeros": [
+  {
+   "point": [
+    0,
+    0
+   ],
+   "C": "-5/96"
+  },
+  {
+   "point": [
+    1,
+    0
+   ],
+   "C": "19/96"
+  },
+  {
+   "point": [
+    0,
+    "1/2"
+   ],
+   "C": "1/24"
+  },
+  {
+   "point": [
+    1,
+    "-1/2"
+   ],
+   "C": "1/6"
+  },
+  {
+   "point": [
+    2,
+    "-3/2"
+   ],
+   "C": "25/24"
+  }
+ ]
+}

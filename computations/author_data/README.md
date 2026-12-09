@@ -38,6 +38,28 @@ python3 verify_low.py                    # verify (under a second)
 
 The polynomials $E_0,E_1,E_2$, $C_4$ and $R_4$ agree term by term with those printed in Appendix A.
 
+## Ranks 2 and 6 (Theorems 3.1 and 3.5): cofactor certificates
+
+| File | Contents |
+|---|---|
+| `rank{2,6}/obstructions.json` | the 5 (rank 2) and 11 (rank 6) primitive integer obstruction polynomials in $b_1,\dots,b_r$, and $C_0$ (from `../elimination/classify.py`, `obstructions(r, 3)`) |
+| `rank{2,6}/zeros.json` | the 5 and 9 rational zeros with their values $C=C_0(B)$, as in the tables of Theorems 3.1 and 3.5 |
+| `rank{2,6}/modp_certificate.json` | over $\mathbb F_p$, $p=1000003$: a Gröbner basis $g_1,\dots,g_t$ of $\bar I$ (3 and 21 elements) with cofactors, $g_j=\sum_iT_{ji}\bar f_i$ |
+
+```bash
+python3 verify_modp.py 2 6               # about 5 s; needs no Groebner-basis software
+python3 make_modp_certificates.py 2 6    # rebuild the certificates (Singular liftstd, about 1 s)
+```
+
+`verify_modp.py` checks the following:
+
+1. every identity $g_j=\sum_iT_{ji}\bar f_i$, by expanding the right-hand side in $\mathbb F_p[b]$;
+2. the leading monomials of the $g_j$ in the degree reverse lexicographic order leave exactly $d=5$ and $d=9$ standard monomials. Since every $g_j$ lies in $\bar I$, this gives $\dim\mathbb F_p[b]/\bar I\le d$; no Gröbner-basis property needs to be checked;
+3. the Hilbert function of the ideal of top homogeneous parts mod $p$, from ranks of Macaulay matrices: $1,2,2,0$ in rank 2 and $1,6,18,34,38,6,0$ (total 103) in rank 6, so that quotient is finite;
+4. the $d$ listed points are distinct exact zeros of every obstruction, and $C_0$ takes the listed values there.
+
+By Lemma 2.3, (1)–(3) give $\dim_{\mathbb Q}\mathbb Q[b]/I\le d$, and (4) then shows that the listed points are all the zeros. Changing one cofactor coefficient makes the check fail. These certificates replace the earlier reliance on `../elimination/gbmodp.py`.
+
 ## Ranks 7 and 9 (Theorems 3.6 and 3.8)
 
 | File | Contents |

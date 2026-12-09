@@ -35,7 +35,7 @@ python3 run_rank6.py 3       # rank 6: obstruction polynomials, Groebner bases m
 python3 find_rank6_zeros.py 2 3   # rank 6: the nine rational zeros, confirmed exactly
 ```
 
-`exactcusp.py` carries out the procedure of Section 2.1 in exact arithmetic over Q(t), with t = 1 − cos(π/(r+2)). `gbmodp.py` is a Buchberger implementation over F_p (grevlex), used for both computations required by Lemma 2.3.
+`exactcusp.py` carries out the procedure of Section 2.1 in exact arithmetic over Q(t), with t = 1 − cos(π/(r+2)). `gbmodp.py` is a Buchberger implementation over F_p (grevlex), used for both computations required by Lemma 2.3. Independent cofactor certificates for ranks 2 and 6, checkable without any Gröbner-basis software, are in `computations/author_data/rank{2,6}/` (`verify_modp.py`).
 
 ## Supplementary material
 
