@@ -74,12 +74,12 @@ Step 2 is exact over $\mathbb Q$, so Lemma 2.3 and step 5 give $I=J$ over $\math
 
 ## Companion certificates, k = 3, …, 6 (Section 6.2)
 
-These are in `companions/`; see `companions/README.md` for details.
+These are in `companions/`; see `companions/README.md` for details. All are present and verified exactly:
 
-- **k = 3** (u generic), **k = 4** and **k = 5** (each at u = 1 and u = w): present, and verified exactly by `companions/verify_companions.py`.
-- **k = 6:** not yet produced exactly. A solution was found modulo p at u = 1 and its multiplier was determined exactly, but the certificate would be several hundred MB.
+- **k = 3** (u generic), **k = 4, 5** (each at u = 1 and u = w): `companions/verify_companions.py`.
+- **k = 6** (u = 1 and u = w, 45 MB and 35 MB compressed): `companions/verify_companions_stream.py`, a streaming exact verifier.
 
-The files carry nonzero multipliers $D_{k,v}(w)$, where the paper says $D=1$ for k = 3, 4, 5, and k = 4 is certified at v ∈ {0, ½} only. Neither affects any theorem; `companions/README.md` suggests the wording for Lemma 6.4.
+Every file carries an explicit nonzero multiplier $D_{k,v}(w)$, and Lemma 6.4 is stated for k = 3 with v ∈ ℚ and for k = 4, 5, 6 with v ∈ {0, ½}, which is what the theorems use.
 
 ## Other files
 
