@@ -94,6 +94,34 @@ python3 verify_oddrank.py 9         # about 7 min; add --rerun to run Singular a
 
 Step 2 is exact over $\mathbb Q$, so Lemma 2.3 and step 5 give $I=J$ over $\mathbb Q$.
 
+## Traced Gröbner-basis certificates, ranks 2, 6, 7 and 9
+
+Step 3 above trusts the msolve and Singular outputs. These certificates remove that trust. Each one is a complete record of a Buchberger run over $\mathbb F_p$, and it can be replayed with nothing but polynomial multiplication.
+
+| File | Contents |
+|---|---|
+| `trace_gb.c` | traced Buchberger search in C (FLINT `nmod_mpoly`, degrevlex, Gebauer–Möller criteria, normal selection, full reduction by `nmod_mpoly_divrem_ideal`) |
+| `gb_search.py` | driver: writes the obstructions mod $p$, runs `trace_gb`, compresses the trace |
+| `rank{2,6,7,9}/gb_trace.txt.xz` | the traces: 0.1 kB, 43 kB, 1.7 MB and 5.5 MB |
+| `verify_trace.py` | independent replay with python-flint |
+
+A trace step reads $B_k=c\,(m_aB_a-m_bB_b-\sum_l q_lB_l)$. Here $B_0,\dots,B_{s-1}$ are the obstructions reduced mod $p$ and made monic, and $a,b,l<k$. The replay shows that every $B_k$ lies in $\bar I$. The leading monomials of the final elements are then recomputed in Python in degrevlex, and the monomials divisible by none of them are counted. That count is an upper bound for $\dim\mathbb F_p[X]/\bar I$. No property of the search program is used.
+
+```bash
+gcc -O2 -o trace_gb trace_gb.c -lflint   # needs libflint-dev (FLINT 3)
+python3 gb_search.py 2 6 7 9             # search: < 1 s, < 1 s, 22 s, 3.6 min
+python3 verify_trace.py                  # replay: < 1 s, < 1 s, 7 s, 44 s
+```
+
+| Rank | $p$ | obstructions | steps replayed | final basis | standard monomials |
+|---|---|---|---|---|---|
+| 2 | 1000003 | 5 | 1 | 4 | 5 |
+| 6 | 1000003 | 11 | 160 | 23 | 9 |
+| 7 | 1000003 | 8 | 1397 | 10 | 12 |
+| 9 | 1000033 | 14 | 2139 | 15 | 15 |
+
+Lemma 2.3 needs two more inputs: the finiteness of the top-part quotient (Hilbert functions, step 4 above and `verify_modp.py`) and the rational zeros (step 5 and `verify_modp.py`). With these, each upper bound equals the number of rational zeros. For comparison, Singular's `lift` on rank 7 was stopped after 17 minutes at 3.2 GB.
+
 ## Companion certificates, k = 3, …, 6 (Section 6.2)
 
 These are in `companions/`; see `companions/README.md` for details. All are present and verified exactly:
