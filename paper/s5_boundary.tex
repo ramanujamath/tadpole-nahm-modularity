@@ -1,6 +1,8 @@
 \section{Polynomial boundary calculus}\label{sec:boundary}
 
-The determinant side of the companion problem has a uniform solution. We first expand all boundary functions in a fixed basis of theta minors, then invert the expansion and fold indices beyond its dimension. For integers $0\le j\le k$, write
+By \cref{lem:boundary}, the boundary shifts $F_{2m+1,B_v+je_{2m+1},0}$ are, up to explicit products, the \emph{boundary functions} $\HL_m(q^j;x;q)$ at $x=q^v\one$. This section studies these functions for free variables $x$ and every $j\ge0$. We expand each of them in the $m+1$ theta minors $J_0,\dots,J_m$ of \cref{sec:theta} (\cref{lem:bdexp}), compute the coefficients in closed form (\cref{prop:coeffs}), and invert the expansion (\cref{lem:inverse}). The inverse at index $k$ is exactly the combination that appears in the companion identities of \cref{sec:cert}. A finite kernel (\cref{prop:kernel}) extends the calculation to indices beyond $m$ (\cref{thm:folding}), and yields a reduction of every boundary function to the first $m+1$ (\cref{thm:basis}). The section ends with a recurrence for the polynomials that occur in the certificates (\cref{prop:recurrence}).
+
+Throughout, for integers $0\le j\le k$, we write
 \begin{equation}\label{eq:Adef}
 A_{k,j}(q)=(-1)^jq^{\binom{k-j}2}\qbin{k+j}{2j}.
 \end{equation}

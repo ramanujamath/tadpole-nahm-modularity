@@ -1,6 +1,6 @@
 \section{Remaining classification and induction problems}\label{sec:open}
 
-Three questions remain beyond the proved range.
+This section collects what remains open, states the even-rank conjectures together with the even-rank results proved so far, and isolates the identity that would complete the companion induction. Three questions remain beyond the proved range.
 \begin{enumerate}
 \item The necessity direction of \cref{conj:odd} is open from rank eleven onward. A uniform argument must force the adjacent-pair relations and the ordered Boolean chain without a separate elimination in each rank.
 \item The companion indices $7\le k\le m-1$ are unproved, beginning with $k=7$ in rank seventeen. The boundary inverse is known at every index (\cref{lem:inverse,thm:folding}); the missing step is the reduction on the Nahm side.
@@ -69,15 +69,15 @@ and direct evaluation of $\|\tau\|^2$ shows that it equals the scalar of \cref{c
 \input{s7b_even}
 
 \begin{remark}\label{rem:evenwron-evidence}
-The identities of \cref{conj:evenwron} not covered by \cref{thm:evencomp} or \cite{CTW26} agree with the Nahm sums as $q$-series, in exact integer arithmetic, through $q^{40}$ in rank six, through $q^{15}$ in ranks eight, ten and twelve, and through $q^{10}$ in rank fourteen. The relation for $B^{\mathrm{(iv)}}$ agrees through $q^{20}$ in ranks four to eight. In rank four the corresponding sums are known to be modular by \cite{SW26,SW26b}. This evidence is not used in any proof.
+The identities of \cref{conj:evenwron} not covered by \cref{thm:evencomp} or \cite{CTW26} agree with the Nahm sums as $q$-series, in exact integer arithmetic, through $q^{40}$ in rank six, through $q^{15}$ in ranks eight, ten and twelve, and through $q^{10}$ in rank fourteen. The relation for $B^{\mathrm{(iv)}}$ agrees through $q^{20}$ in ranks four to eight. In rank four the corresponding sums are known to be modular by \cite{SW26,SW26b}. The programs are \repo{evidence/qseries/evenexact.py} and \repo{evidence/qseries/ivrel.py}. This evidence is not used in any proof.
 \end{remark}
 
 \begin{remark}\label{rem:highrank}
-The conjectures have been tested against the cusp conditions beyond the classified ranks. For each of the $11$ and $13$ pairs predicted by \cref{conj:even} in ranks eight and ten, and for each of the $18$ and $21$ pairs predicted by \cref{conj:odd} in ranks eleven and thirteen, the procedure of \cref{sec:cusp} gives $\kappa_2=\kappa_3=0$ and $c_1-\gamma_0=C$ to within $10^{-10}$ in floating-point arithmetic. Random half-integral shifts give values between $10^{-2}$ and $10^{2}$. In rank eleven, replacing the ordered chain $x_1\le\cdots\le x_5$ by unordered patterns such as $(1,0,0,0,0)$ or $(1,0,1,0,1)$ gives $|\kappa_2|>2\cdot10^{-2}$; thus the ordering in \cref{conj:odd} is not an artefact of the ranks used to formulate it. These computations are evidence only.
+The conjectures have been tested against the cusp conditions beyond the classified ranks. For each of the $11$ and $13$ pairs predicted by \cref{conj:even} in ranks eight and ten, and for each of the $18$ and $21$ pairs predicted by \cref{conj:odd} in ranks eleven and thirteen, the procedure of \cref{sec:cusp} gives $\kappa_2=\kappa_3=0$ and $c_1-\gamma_0=C$ to within $10^{-10}$ in floating-point arithmetic. Random half-integral shifts give values between $10^{-2}$ and $10^{2}$. In rank eleven, replacing the ordered chain $x_1\le\cdots\le x_5$ by unordered patterns such as $(1,0,0,0,0)$ or $(1,0,1,0,1)$ gives $|\kappa_2|>2\cdot10^{-2}$; thus the ordering in \cref{conj:odd} is not an artefact of the ranks used to formulate it. The programs are in \repo{evidence/cusp_conditions}. These computations are evidence only.
 \end{remark}
 
 \begin{remark}\label{rem:numerics}
-As a check on normalizations only, identity \eqref{eq:wron} has been compared coefficientwise, in exact integer arithmetic, through $q^{15}$ for $(m,k)=(8,7)$ and $(9,8)$ in both sectors and for $(m,k)=(9,7)$ and $(10,9)$ in the sector $z=0$. These cases lie outside the proved range. Such comparisons are not used anywhere as proofs.
+As a check on normalizations only, identity \eqref{eq:wron} has been compared coefficientwise, in exact integer arithmetic, through $q^{15}$ for $(m,k)=(8,7)$ and $(9,8)$ in both sectors and for $(m,k)=(9,7)$ and $(10,9)$ in the sector $z=0$. These cases lie outside the proved range. The program is \repo{evidence/qseries/exact12.py}. Such comparisons are not used anywhere as proofs.
 \end{remark}
 
 \subsection{The missing boundary reduction}
@@ -141,4 +141,4 @@ q^{kv+k^2/2}G_{m,k}(v;q)=\sum_{j=0}^kA_{k,j}(q)\,(-w/u;q)_j\,F_{r,B_v+je_r,0}(q)
 \Cref{lem:boundary} then gives \eqref{eq:certred}.
 \end{proof}
 
-The telescoping certificates of \cref{sec:cert} prove the local identity through $k=4$ for arbitrary rational $v$, and through $k=6$ for $v=0,\frac12$; consequently they also prove \eqref{eq:extension} in those ranges. For larger indices, the value at $N=0$ alone does not determine the values at $N\ge1$, and establishing that extension is the remaining step in the proposed induction. \Cref{prop:recurrence} is an identity among the polynomials $R_k$ and does not supply this extension.
+The telescoping certificates of \cref{sec:cert} prove the local identity through $k=3$ for arbitrary rational $v$, and through $k=6$ for $v=0,\frac12$; consequently they also prove \eqref{eq:extension} in those ranges. For larger indices, the value at $N=0$ alone does not determine the values at $N\ge1$, and establishing that extension is the remaining step in the proposed induction. \Cref{prop:recurrence} is an identity among the polynomials $R_k$ and does not supply this extension.

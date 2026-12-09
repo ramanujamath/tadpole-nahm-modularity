@@ -1,11 +1,13 @@
 \section{Theta formulas and the basic companions}\label{sec:theta}
 
+This section concerns the sufficiency direction in odd rank. We first record an exact relation between the two half-shift sectors $z=\pm\frac12$ (\cref{lem:simshift}), then propose a closed formula for each Nahm sum of \cref{conj:odd} as a determinant of theta series (\cref{conj:wron}), and show that such a formula implies modularity (\cref{prop:rhs-modular}). The formula is proved here for $k\in\{0,1,m\}$ (\cref{thm:basic}). The proof expresses the Nahm sums through a Hall--Littlewood series of Bartlett and Warnaar, whose specializations are ratios of theta determinants (\cref{lem:boundary}); a finite tridiagonal calculation (\cref{lem:tridiag}) and the evaluation of the determinants at coinciding variables (\cref{lem:confluent}) complete the argument. A worked example follows in \cref{subsec:example}.
+
 \subsection{The simultaneous shift}
 Let $m\ge1$, $r=2m+1$, $a=(a_1,\dots,a_m)\in\Q^m$ and $c\in\Q$. Define
 \[
 B(a,c)=(a_1,-a_1,\dots,a_m,-a_m,c)^\T,\qquad S_m(a,c;q)=F_{2m+1,B(a,c),0}(q).
 \]
-The following consequence of the rank reduction of Shi and Wang explains a relation visible in the rank-three and rank-five tables. In rank five it specializes to \cite[(5.45)]{SW26} after replacing $q$ by $q^4$.
+Thus $S_m(a,c;q)$ is the Nahm sum whose shift vector consists of $m$ adjacent pairs $(a_j,-a_j)$ followed by $c$. The following consequence of the rank reduction of Shi and Wang explains a relation visible in the rank-three and rank-five tables. In rank five it specializes to \cite[(5.45)]{SW26} after replacing $q$ by $q^4$.
 
 \begin{lemma}[Simultaneous shift]\label{lem:simshift}
 For every integer $h$,
@@ -39,7 +41,7 @@ Taking $h=-1$ in \cref{lem:simshift} gives the exact identity
 \begin{equation}\label{eq:halfshift}
 F_{r,B_-,C+k}(q)=2F_{r,B_+,C}(q)\qquad(C\in\Q).
 \end{equation}
-Thus modularity in the two half-shift families is equivalent. No ordering of the $x_j$ is needed for this identity. As one consequence, the all-rank modularity of the last-coordinate half-shift \cite{CTW26} also gives the modularity, for every odd $r=2m+1$, of
+Thus modularity in the two half-shift sectors $z=\frac12$ and $z=-\frac12$ is equivalent. No ordering of the $x_j$ is needed for this identity. As one consequence, the all-rank modularity of the last-coordinate half-shift \cite{CTW26} also gives the modularity, for every odd $r=2m+1$, of
 \[
 F_{r,(-2,2,\dots,-2,2,-1/2),\,m+\frac{r(4-r)}{24(r+2)}}.
 \]
@@ -55,15 +57,16 @@ S^{(z)}_{m,k}(q)=F_{r,B(k,z),0}(q).
 \]
 It suffices to consider $z=0,\frac12$, since \eqref{eq:halfshift} determines the series with $z=-\frac12$.
 
-Define increasing tuples by deleting the indicated entry:
+The formula is a sum over a shifted lattice $\rho+L\Z^m$, where $\rho$ is one of the following increasing tuples, each obtained by deleting the indicated entry from an arithmetic progression:
 \begin{align*}
 \rho^{(0)}_k&=(1,2,\dots,m+1)\setminus\{m+1-k\}, & \rho^{(0)}_*&=(1,2,\dots,m),\\
 \rho^{(1/2)}_k&=(\tfrac12,\tfrac32,\dots,m+\tfrac12)\setminus\{k+\tfrac12\}, & \rho^{(1/2)}_*&=(\tfrac12,\tfrac32,\dots,m-\tfrac12).
 \end{align*}
-Deletion preserves the order of the remaining entries. For $v=(v_1,\dots,v_m)$, define
+Deletion preserves the order of the remaining entries. For $v=(v_1,\dots,v_m)$ define a polynomial $\chi$ and the squared norm by
 \[
 \chi(v)=\prod_{i=1}^mv_i\prod_{1\le i<j\le m}(v_i^2-v_j^2),\qquad \|v\|^2=\sum_{i=1}^mv_i^2.
 \]
+Up to a constant factor, $\chi$ is the product over positive roots in the Weyl dimension formula for $\mathfrak{sp}_{2m}$ and for $\mathfrak{so}_{2m+1}$, and $\rho^{(0)}_*$, $\rho^{(1/2)}_*$ are the corresponding Weyl vectors; this explains the shape of the constants in \cref{prop:leading}, but is not used.
 
 \begin{conjecture}[Companion Wronskian identity]\label{conj:wron}
 For $z\in\{0,\frac12\}$ and $0\le k\le m$, writing $\rho=\rho^{(z)}_k$, one has
@@ -79,9 +82,9 @@ Let $R^{(z)}_{m,k}$ denote the right-hand side of \eqref{eq:wron}. Then $q^{C(k,
 \end{proposition}
 
 \begin{proof}
-For rational $a$, define the unary theta series
+For functions $g_1,\dots,g_m$ of $\tau$, their \emph{Wronskian} with respect to $\mathcal D=q\,d/dq$ is the determinant $\det(\mathcal D^{i-1}g_j)_{i,j=1}^m$. For rational $a$, define the unary theta series
 \[
-\theta_{a,L}(q)=\sum_{v\in a+L\Z}v\,q^{v^2/(2L)},\qquad \mathcal D=q\frac{d}{dq}.
+\theta_{a,L}(q)=\sum_{v\in a+L\Z}v\,q^{v^2/(2L)}.
 \]
 Expanding the determinant and using the Vandermonde identity gives
 \[
@@ -164,7 +167,7 @@ k\in\{0,1,m\},\qquad z\in\{-\tfrac12,0,\tfrac12\}.
 For $m\ge2$ these are nine distinct pairs.
 \end{theorem}
 
-The proof uses two identities of Bartlett and Warnaar \cite[Theorems~3.7 and 5.2]{BW15}; we give the intervening determinant calculation and the specialization factors explicitly.
+The proof uses two identities of Bartlett and Warnaar \cite[Theorems~3.7 and 5.2]{BW15}; we give the intervening determinant calculation and the specialization factors explicitly. It occupies the rest of this section and is completed after \eqref{eq:contig2}.
 
 \subsection{Hall--Littlewood boundary formulas}
 Throughout the boundary calculations, $w=q^{1/2}$, $L=2m+3$ and $\nu=m(2m+1)$. From here to the end of \cref{sec:cert}, $x=(x_1,\dots,x_m)$ denotes a vector of Hall--Littlewood variables; the Boolean coordinates of \cref{conj:odd} do not appear in these sections. A partition $\lambda$ is a finite weakly decreasing sequence of positive integers; $|\lambda|$ is its sum, $\ell(\lambda)$ its length, and $m_j(\lambda)$ the multiplicity of $j$. Define
@@ -204,7 +207,7 @@ For generic $x$ one has
 \HL_m(q;x;q)&=P_1(x)\frac{\det(\Psi_j(x_i))_{i,j=1}^m}{\delta_C(x)},\label{eq:Hq}\\
 \HL_m(w;x;q)&=P_w(x)\frac{\det(\Phi_{j-1/2}(x_i))_{i,j=1}^m}{\delta_B(x)}.\label{eq:Hw}
 \end{align}
-Specializations at coincident variables mean the removable limits.
+At points where some variables coincide, both sides of \eqref{eq:H1}--\eqref{eq:Hw} have removable singularities, and their values there are defined as limits.
 \end{lemma}
 
 \begin{proof}
@@ -230,10 +233,11 @@ to cancel this quotient and $w^\ell$ row by row gives \eqref{eq:Hw}. These calcu
 \end{proof}
 
 \subsection{A finite tridiagonal calculation}
-For an increasing tuple $a=(a_1,\dots,a_m)$ define
+For an increasing tuple $a=(a_1,\dots,a_m)$ of positive integers define the \emph{theta minor}
 \[
 J_a(x)=P_1(x)\frac{\det(\Phi_{a_j}(x_i))_{i,j=1}^m}{\delta_C(x)},\qquad J_k(x)=J_{\rho^{(0)}_k}(x).
 \]
+By \eqref{eq:H1}, $J_0=\HL_m(1;\cdot;q)$, since $\rho^{(0)}_0=(1,\dots,m)$.
 
 \begin{lemma}\label{lem:tridiag}
 For generic $x$,
@@ -259,7 +263,7 @@ Thus $(\Phi_1,\dots,\Phi_d)^\T=U_d(\Psi_1,\dots,\Psi_d)^\T$, where $U_d$ is trid
 \[
 \det U_d=1,\qquad (U_d^{-1})_{ij}=(-w)^{|i-j|}\sum_{s=0}^{\min(i,j)-1}w^{2s}.
 \]
-By the complementary-minor formula, the minor of $U_d^{-1}$ formed by its first $m$ rows with column $t$ deleted is $(-1)^{d+t}(U_d)_{t,d}$. It equals $1$ for $t=d$, $-w$ for $t=d-1$, and $0$ otherwise. The Cauchy--Binet formula therefore yields
+By Jacobi's complementary-minor formula (for a matrix of determinant one, each minor of the inverse equals, up to the sign $(-1)^{\text{sum of row and column indices}}$, the complementary minor of the transposed matrix), the minor of $U_d^{-1}$ formed by its first $m$ rows with column $t$ deleted is $(-1)^{d+t}(U_d)_{t,d}$. It equals $1$ for $t=d$, $-w$ for $t=d-1$, and $0$ otherwise. The Cauchy--Binet formula, which expands a minor of a product of two matrices as a sum of products of minors, therefore yields
 \[
 \det(\Psi_j(x_i))_{i,j=1}^m=\det(\Phi_1,\dots,\Phi_m)-w\det(\Phi_1,\dots,\Phi_{m-1},\Phi_{m+1}),
 \]
@@ -267,7 +271,7 @@ where each determinant evaluates its columns at $x_1,\dots,x_m$. Equations \eqre
 \end{proof}
 
 \subsection{Confluent limits and the affine translation}
-For an increasing tuple $a$ put
+The Nahm sums correspond to the specializations $x=\one$ and $x=w\one$, where all Hall--Littlewood variables coincide. There the determinants in the theta minors and the denominators $\delta_C,\delta_B$ all vanish, and the theta minors are defined as limits (\emph{confluent limits}). We evaluate them now. For an increasing tuple $a$ put
 \[
 N_a(q)=\sum_{v\in a+L\Z^m}\chi(v)\,q^{(\|v\|^2-\|a\|^2)/(2L)},\qquad A_0=\frac{(-w;q)_\infty^{2m}}{(q;q)_\infty^\nu},\qquad A_{1/2}=\frac{(-q;q)_\infty^{2m}}{(q;q)_\infty^\nu}.
 \]
@@ -311,7 +315,7 @@ In \eqref{eq:affine}, reversing the order of the transformed columns contributes
 \end{proof}
 
 \subsection{Contiguity and completion of the proof}
-For brevity write $F_B=F_{2m+1,B,0}$. Subtracting adjacent summands in the defining series gives
+For brevity write $F_B=F_{2m+1,B,0}$. The following \emph{contiguity relation} compares Nahm sums whose shift vectors differ in one coordinate. The difference of the summands for $B$ and $B+e_i$ contains the factor $1-q^{n_i}$, which cancels the last factor of $(q;q)_{n_i}$; replacing $n_i$ by $n_i+1$ then gives
 \begin{equation}\label{eq:contig}
 F_B-F_{B+e_i}=q^{(T_{2m+1})_{ii}/2+b_i}\,F_{B+T_{2m+1}e_i}.
 \end{equation}
@@ -352,9 +356,9 @@ Equations \eqref{eq:confhalf} and \eqref{eq:Hw1} give the half-shift identities.
 
 For later use, set
 \[
-B_v=B(-2v\one,-v)\qquad(v\in\Q).
+B_v=B(-2v\one,-v)\qquad(v\in\Q),
 \]
-By \cref{lem:boundary}, every last-coordinate shift of $B_v$ is a Hall--Littlewood boundary specialization.
+and call $F_{2m+1,B_v+je_{2m+1},0}$, for $j=0,1,2,\dots$, the \emph{boundary shifts} of $B_v$. By \cref{lem:boundary} with $c=j-v$, each boundary shift is a specialization of the Hall--Littlewood series: $F_{2m+1,B_v+je_{2m+1},0}=(-q^{j+1/2-v};q)_\infty\HL_m(q^j;q^v\one;q)$.
 
 \subsection{A worked example}\label{subsec:example}
 We follow one pair through the paper: rank five ($m=2$, $L=7$, $\nu=10$), index $k=1$ and sector $z=\frac12$. In \cref{conj:odd} this is $x=(0,1)$, so

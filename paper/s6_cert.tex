@@ -1,5 +1,7 @@
 \section{Certified companion identities}\label{sec:cert}
 
+By \cref{lem:inverse}, the companion identity of index $k$ follows once the Nahm sum $G_{m,k}$, whose last $k$ adjacent pairs are shifted, is expressed through the boundary shifts with the coefficients $A_{k,j}(q)$. We prove such expressions by the \emph{telescoping method}. Insert a Laurent polynomial $P$ in the variables $a_i=q^{n_i}$ into the Nahm sum, which defines a linear functional $\Lambda(P)$. For certain explicit operators $\mathcal T_i$, every $\Lambda(\mathcal T_iP)$ vanishes after a normalization, because $\mathcal T_iP$ is the difference between a summand and the summand with $n_i$ shifted by one. Hence any identity of Laurent polynomials of the form $\sum_i\mathcal T_iP_i=(\text{target})$ implies $\Lambda(\text{target})=0$, and the target is chosen so that this is the required reduction. The Laurent polynomials $P_i$ form the certificate. For $k=2$ they are printed in \eqref{eq:k2cert}; for $3\le k\le6$ they are published as files.
+
 \subsection{The second companion}
 
 \begin{theorem}\label{thm:k2}
@@ -67,7 +69,7 @@ The factor $q^{-1}$ in \eqref{eq:confhalf} with $k=2$ cancels $q$, which proves 
 \end{proof}
 
 \subsection{The third through sixth companions}
-The third through sixth companions admit certificates of the same kind as \eqref{eq:k2cert}. Because of their size, their coefficients are recorded in the accompanying data (\cref{app:verification}).
+The third through sixth companions are proved in the same way, with the four Laurent polynomials of \eqref{eq:k2cert} replaced by $2k$ larger ones. These are too large to print and are published as certificate files; \cref{subsec:searchcomp} explains how they were found.
 
 \begin{theorem}[Third through sixth companions]\label{thm:k3to6}
 Let $k\in\{3,4,5,6\}$ and $m\ge k$. Identity \eqref{eq:wron} holds for both $z=0$ and $z=\frac12$. Consequently, the three pairs $(B(k,z),C(k,z))$ with $z=-\frac12,0,\frac12$ lie in $\M_{2m+1}$.
@@ -77,7 +79,7 @@ Retain $u=q^v$, $B_v=B(-2v\one,-v)$ and $E_i=e_{2i}-e_{2i-1}$. Define
 \[
 G_{m,k}(v;q)=F_{2m+1,\,B_v+\sum_{i=m-k+1}^mE_i,\,0}(q),
 \]
-and abbreviate $R_k(e)=R_k(e;w/u)$ from \eqref{eq:Rdef}.
+the Nahm sum whose last $k$ adjacent pairs are shifted by $(-1,1)$, and abbreviate $R_k(e)=R_k(e;w/u)$ from \eqref{eq:Rdef}.
 
 \begin{lemma}[Certified boundary reductions]\label{lem:certred}
 Suppose either $k=3$ and $v\in\Q$, or $k\in\{4,5,6\}$ and $v\in\{0,\frac12\}$. For every $m\ge k$,
@@ -87,16 +89,32 @@ G_{m,k}(v;q)=q^{-kv-k^2/2}(-q^{1/2-v};q)_\infty\sum_{j=0}^kA_{k,j}(q)\,\HL_m(q^j
 \end{lemma}
 
 \begin{proof}
-Only the last $2k+1$ coordinates occur. Write $a_i=q^{n_{r-2k+i}}$ for $0\le i\le2k$, and put $M_k=\prod_{i=0}^{2k}a_i$. In the algebraic calculation the $a_i$, $w$ and $u$ are independent indeterminates when $k=3$; for $k=4,5,6$ we specialize $u=1$ (that is, $v=0$) or $u=w$ (that is, $v=\frac12$). Let $\sigma_i$ replace $a_i$ by $qa_i$, with $q=w^2$, and define
+Only the last $2k+1$ coordinates occur. Write $a_i=q^{n_{r-2k+i}}$ for $0\le i\le2k$, and put $M_k=\prod_{i=0}^{2k}a_i$. In the algebraic identity below, the $a_i$, $w$ and $u$ are independent indeterminates when $k=3$; for $k=4,5,6$ we specialize $u=1$ (that is, $v=0$) or $u=w$ (that is, $v=\frac12$). Let $\sigma_i$ replace $a_i$ by $qa_i$, where $q=w^2$, and define the operators
 \begin{align*}
 \mathcal T_iP&=a_{i-1}a_{i+1}(1-a_i)P-u^{2(-1)^{i+1}}a_i^2\sigma_iP\qquad(1\le i<2k),\\
 \mathcal T_{2k}P&=a_{2k-1}(1-a_{2k})P-(wu)^{-1}a_{2k}\sigma_{2k}P.
 \end{align*}
-For $k=3$, the file \file{uniform_k3_certificate.json} defines Laurent polynomials $P_1,\dots,P_{2k}$ as finite coefficient lists: an entry with index $i$, exponent vector $\alpha$ and coefficient $c(w,u)$ contributes $c(w,u)\prod_{h=0}^{2k}a_h^{\alpha_h}$ to $P_i$. For $k=4$ and $k=5$ the corresponding lists are \file{uniform_k4_zero_certificate.json}, \file{uniform_k5_zero_certificate.json} at $u=1$ and \file{uniform_k4_half_certificate.json}, \file{uniform_k5_half_certificate.json} at $u=w$, and for $k=6$ they are the compressed JSON-lines files \file{uniform_k6_zero_certificate.jsonl.xz} and \file{uniform_k6_half_certificate.jsonl.xz}; for $k\ge4$ the coefficients are Laurent polynomials in $w$ alone. Each file also specifies, in its field \file{target_multiplier}, a nonzero polynomial $D_{k,v}(w)$ (for $k=3$, $D_{3,v}=1-w^2$). The coefficient lists satisfy the cleared identity
+The certificate for $(k,v)$ consists of Laurent polynomials $P_1,\dots,P_{2k}$ in $a_0,\dots,a_{2k}$, with coefficients that are Laurent polynomials in $w$ and $u$ (in $w$ alone for $k\ge4$), and a nonzero polynomial $D_{k,v}(w)$, such that
 \begin{equation}\label{eq:certid}
 \sum_{i=1}^{2k}\mathcal T_iP_i=D_{k,v}(w)\Bigl(w^{k^2}u^ka_{2k}\prod_{h=0}^{k-1}a_{2h+1}^2-M_kR_k(a_{2k})\Bigr).
 \end{equation}
-Identity \eqref{eq:certid} is checked by exact expansion in the Laurent polynomial ring over $\Z$, with all remaining variables independent; for $k=6$ the files are read one entry at a time, the identity is checked coefficientwise modulo two primes $p_1,p_2<2^{61}$, and an exact bound $B$ for the absolute values of all integer coefficients of both sides, accumulated during the same pass, satisfies $p_1p_2>2B$; this proves the identity over $\Z$. In every case $D_{k,v}\ne0$ is checked directly.
+For $k=2$ the four polynomials of \eqref{eq:k2cert} are such a certificate, with $D=1$ after the substitution $(a,b,c,d_0,e)=(a_0,\dots,a_4)$. The certificates for $3\le k\le6$ are the files in \repo{certificates/companions}:
+\begin{center}
+\begin{tabular}{clrrr}
+\toprule
+$k$ & $u$ & entries & $\deg D_{k,v}$ & file \\
+\midrule
+3 & generic & 1\,405 & 2 & \texttt{uniform\_k3\_certificate.json}\\
+4 & $1$ & 1\,668 & 10 & \texttt{uniform\_k4\_zero\_certificate.jsonl.xz}\\
+4 & $w$ & 1\,630 & 14 & \texttt{uniform\_k4\_half\_certificate.jsonl.xz}\\
+5 & $1$ & 14\,511 & 25 & \texttt{uniform\_k5\_zero\_certificate.jsonl.xz}\\
+5 & $w$ & 14\,504 & 42 & \texttt{uniform\_k5\_half\_certificate.jsonl.xz}\\
+6 & $1$ & 111\,245 & 91 & \texttt{uniform\_k6\_zero\_certificate.jsonl.xz}\\
+6 & $w$ & 111\,545 & 114 & \texttt{uniform\_k6\_half\_certificate.jsonl.xz}\\
+\bottomrule
+\end{tabular}
+\end{center}
+An \emph{entry} is a triple $(i,\alpha,c)$ with $1\le i\le2k$, an exponent vector $\alpha\in\Z_{\ge0}^{2k+1}$ and a coefficient $c$, a Laurent polynomial in $w$ (and $u$) with integer coefficients; it contributes $c\prod_ha_h^{\alpha_h}$ to $P_i$. Each file also records $D_{k,v}(w)$; for $k=3$ it is $1-w^2$. Identity \eqref{eq:certid} is checked by exact expansion in the ring of Laurent polynomials over $\Z$ with all remaining variables independent. For $k\ge4$ the files are read one entry at a time and the identity is checked coefficientwise modulo two primes $p_1,p_2<2^{61}$. During the same pass an exact bound $\mathcal N$ for the absolute values of all integer coefficients on both sides is accumulated, and $p_1p_2>2\mathcal N$; since a difference of integers that is divisible by $p_1p_2$ and smaller than $p_1p_2$ in absolute value is zero, this proves the identity over $\Z$. Finally $D_{k,v}\ne0$ is checked directly.
 
 Define $\Lambda$ as in the proof of \cref{lem:k2red}, using these $2k+1$ tail coordinates and the base shift $B_v$. After conjugation by $M_k^{-1}$, the reindexing factors are $u^{2(-1)^{i+1}}$ at an interior coordinate and $(wu)^{-1}$ at the last coordinate. Hence $\Lambda(M_k^{-1}\mathcal T_iP_i)=0$. The factors $1-a_i$ remove the lower boundary terms, and positive definiteness permits the shifts in the absolutely convergent sums. Applying $\Lambda(M_k^{-1}\,\cdot\,)$ to \eqref{eq:certid} and cancelling $D_{k,v}(w)$ wherever it is nonzero gives
 \[

@@ -15,4 +15,8 @@ __pycache__/
 # intermediate data produced by run_rank6.py
 *.pkl
 paper/main.pdf
-computations/author_data/trace_gb
+certificates/trace_gb
+certificates/companions/search/ech
+certificates/companions/search/lift
+certificates/companions/search/work_*/
+__pycache__/

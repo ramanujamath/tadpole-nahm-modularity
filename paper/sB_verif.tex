@@ -1,11 +1,83 @@
-\section{Computations used in the proofs}\label{app:verification}
+\section{Certificates, their verification, and the searches}\label{app:verification}
 
-This appendix lists the computations on which the proofs depend. Statements proved by hand, in particular those of \cref{sec:theta,sec:boundary} and the evaluations in \cref{thm:r2}, use no computation. The data and the programs that carry out the computations below are available in the repository cited under Data availability.
+This appendix lists the computer-assisted steps of the proofs. Statements proved by hand use no computation; this includes everything in \cref{sec:theta,sec:boundary}, the identity \eqref{eq:k2cert} (which can be expanded by hand) and the product formulas in \cref{thm:r2}. All files are in the folder \repo{certificates} of the repository. The checking programs use exact integer and rational arithmetic (Python with the \textsf{python-flint} interface to FLINT \cite{FLINT}) and no computer algebra system. The command
+\begin{center}
+\texttt{cd certificates \&\& ./verify\_all.sh}
+\end{center}
+(\repo{certificates/verify_all.sh}) runs every check below in about two minutes on one processor core.
 
-\emph{Cusp polynomials.} In every rank, the obstruction polynomials are obtained from the procedure of \cref{sec:cusp} in exact arithmetic over $K=\Q(t)$, $t=1-\cos(\pi/(r+2))$. The saddle point is obtained from $Q_r=t$ by solving the saddle equations backwards, and these equations are then checked exactly in $K$. In rank nine, the polynomials are computed modulo $p$ at the five roots of $f$, as described in the proof of \cref{thm:r9}.
+\subsection{What is checked}
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.6cm}r}
+\toprule
+Statement & Certificate & Checker & Time\\
+\midrule
+Obstruction polynomials, all ranks & \texttt{rank}$r$\nolinkurl{/obstructions.json} & \repolink{certificates/build_obstructions.py}{\nolinkurl{build_obstructions.py}} & 1 min\textsuperscript{a}\\
+\Cref{lem:r3elim,lem:r4elim,lem:r5elim} (ranks 3, 4, 5) & \texttt{rank}$r$\nolinkurl{/certificate.json} & \repolink{certificates/verify_low.py}{\nolinkurl{verify_low.py}} & $<1$ s\\
+Hypothesis of \cref{lem:transfer} (ranks 2, 6, 7, 9) & \texttt{rank}$r$\nolinkurl{/gb_trace_top.txt.xz} & \repolink{certificates/verify_trace.py}{\nolinkurl{verify_trace.py}} & 8 s\\
+Upper bounds in \cref{thm:r2,thm:r6,thm:r7nec,thm:r9} & \texttt{rank}$r$\nolinkurl{/gb_trace.txt.xz} & \repolink{certificates/verify_trace.py}{\nolinkurl{verify_trace.py}} & 52 s\\
+Zeros and scalars $C$, all ranks & \texttt{rank}$r$\nolinkurl{/zeros.json} & \repolink{certificates/verify_zeros.py}{\nolinkurl{verify_zeros.py}} & $<1$ s\\
+\eqref{eq:k2cert}; \cref{lem:certred} for $k=3$ & \nolinkurl{companions/*.json} & \repolink{certificates/companions/verify_companions.py}{\nolinkurl{verify_companions.py}} & $<1$ s\\
+\Cref{lem:certred} for $k=4,5,6$ & \nolinkurl{companions/*.jsonl.xz} & \repolink{certificates/companions/verify_companions_stream.py}{\nolinkurl{verify_companions_stream.py}} & 49 s\\
+\bottomrule
+\end{tabular}
 
-\emph{Ranks three, four and five.} The eliminations of \cref{lem:r3elim,lem:r4elim,lem:r5elim} are proved by rational ideal-membership certificates and Gr\"obner bases. Each identity is checked by exact rational expansion, and the reverse containments by exact polynomial division.
+\smallskip
+\textsuperscript{a}\,Eight minutes for rank nine.
+\end{center}
+The two companion checkers are in \repo{certificates/companions}.
 
-\emph{Ranks two, six, seven and nine.} These eliminations use \cref{lem:transfer}. For each rank, two computations are needed over $\F_p$: the quotient dimension of the affine obstruction ideal, and the finiteness of the quotient by the ideal of highest homogeneous parts. The primes are $p=1000003$ in ranks two, six and seven, and $p=1000033$ in rank nine. In rank nine, the local integrality at $p$ and the preservation of degrees under reduction are part of the proof of \cref{thm:r9}. In ranks two and six, the rational zeros are located on a finite grid and then verified by exact substitution; since their number equals the bound from \cref{lem:transfer}, no other zeros exist. For ranks two and six the data also contain a Gröbner basis of the reduced ideal together with explicit cofactors expressing each of its elements in terms of the reduced obstructions; checking these identities by polynomial multiplication bounds the quotient dimension without any Gröbner-basis computation. For all four ranks the data further contain a complete trace of a Buchberger computation over $\F_p$: each new element is recorded as an explicit combination $c\,(m_aB_a-m_bB_b-\sum_l q_lB_l)$ of earlier ones. Replaying the trace needs only polynomial multiplication. Recomputing the leading monomials of the final elements then gives $5$, $9$, $12$ and $15$ standard monomials in ranks two, six, seven and nine. These are exactly the upper bounds required by \cref{lem:transfer}, and no output of a computer algebra system is trusted. The traces have $1$, $160$, $1397$ and $2139$ steps; the search takes under four minutes and the replay under one minute.
+\emph{Obstruction polynomials.} The program \texttt{build\_obstructions.py} carries out the procedure of \cref{subsec:cuspcoeffs} in exact arithmetic over $K=\Q(t)$, $t=1-\cos(\pi/(r+2))$ (\repo{certificates/lib/exactcusp.py}). It computes the saddle point from $Q_r=t$ by solving the saddle equations backwards, checks these equations exactly in $K$, and writes the primitive forms of the components. These files are the input of every other check. Running the program again reproduces them, up to the sign of each polynomial.
 
-\emph{Companion certificates.} \Cref{lem:certred} relies on the certificate coefficients for $k=3,\dots,6$, and identity \eqref{eq:certid} is checked by exact expansion in the Laurent polynomial ring over $\Z$; for $k=6$, whose certificates have about $1.3\times10^7$ and $7.7\times10^6$ integer coefficients, the check is the streaming argument modulo two primes described in the proof of \cref{lem:certred}. The certificate for $k=3$ holds for generic $u$; for $k=4,5,6$ there are separate certificates at $u=1$ and $u=w$. Every certificate carries an explicitly nonzero multiplier $D_{k,v}(w)$, and the identity theorem justifies cancellation across its zeros. \Cref{thm:evencomp} uses the certificates at $u=1$. The certificate for $k=2$ is printed in full in \eqref{eq:k2cert}.
+\emph{Ranks three, four and five.} \texttt{verify\_low.py} expands every identity $G_j=\sum_iA_{ji}E_i$ in exact rational arithmetic and checks the degree bounds. It also checks the reverse containments by division, the Gröbner-basis property by all S-polynomials, and the standard monomials of \cref{app:data}.
+
+\emph{Ranks two, six, seven and nine.} \texttt{verify\_trace.py} replays both traced certificates of each rank as described after \cref{def:trace}. It starts from the obstruction polynomials, or their top parts, reduced modulo $p$ and made monic, recomputes every step, recomputes the leading monomials of the final polynomials in the degree reverse lexicographic order, and counts the standard monomials. For the top parts the counts are $5,103,1053,1432$, and for the obstruction polynomials they are $5,9,12,15$. \texttt{verify\_zeros.py} checks that the listed points are distinct exact rational zeros, that $C_0$ takes the listed values at them, and that the listed vectors $B$ are these points in the original coordinates. With the option \texttt{--hilbert} it also recomputes the Hilbert functions of the top parts from ranks of Macaulay matrices; this independent cross-check takes eight minutes in rank nine and is not needed for the proofs.
+
+\emph{Companion certificates.} \texttt{verify\_companions.py} expands \eqref{eq:certid} exactly. The printed certificate \eqref{eq:k2cert} is also stored, as \repo{certificates/companions/uniform_k2_certificate.json}, and the same program checks it. \texttt{verify\_companions\_stream.py} carries out the two-prime check described in the proof of \cref{lem:certred}, reading the file one entry at a time. Changing a single coefficient of a certificate makes either program fail.
+
+\subsection{Searching for traced certificates}\label{subsec:searchgb}
+The traced certificates are produced by the program \repo{certificates/trace_gb.c}, a Buchberger algorithm over $\F_p$ written with the multivariate polynomial arithmetic of FLINT, and the driver \repo{certificates/gb_search.py}. Pairs are discarded by the criteria of Gebauer and Möller \cite{GM88} and processed in order of increasing degree of the least common multiple of their leading monomials. Each S-polynomial is divided by the current basis with FLINT's simultaneous division, which returns all quotients $q_l$ in one call. When the remainder is nonzero, the pair, the quotients and the normalizing constant are written to the trace. The computation ends when no pairs remain, and the final list is the resulting minimal Gröbner basis. Every recorded polynomial is used, directly or through a later one, by the final list, so no pruning is possible.
+\begin{center}
+\small
+\begin{tabular}{crrrrrr}
+\toprule
+Rank & $p$ & pairs reduced & steps & final & search & file size\\
+\midrule
+2 & 1000003 & 5 / 5 & 1 / 1 & 4 / 4 & $<1$ s / $<1$ s & 0.1 kB\\
+6 & 1000003 & 293 / 353 & 66 / 160 & 69 / 23 & $<1$ s / $<1$ s & 20 kB / 43 kB\\
+7 & 1000003 & 1973 / 3374 & 356 / 1397 & 359 / 10 & 1.4 s / 22 s & 0.25 MB / 1.7 MB\\
+9 & 1000033 & 5314 / 5020 & 722 / 2139 & 725 / 15 & 48 s / 3.6 min & 1.6 MB / 5.5 MB\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry gives the value for the top parts, then for the obstruction polynomials. For comparison, the general-purpose computation of a Gröbner basis together with its representation in terms of the input polynomials (the command \texttt{lift} of \textsc{Singular} \cite{Singular}) had not finished after seventeen minutes and $3.2$ GB of memory in rank seven. The trace stores the same information in factored form: each new polynomial is expressed through earlier ones, not expanded in terms of the inputs.
+
+The certificates in ranks three, four and five were found by \repolink{certificates/find_certificates_low.py}{\nolinkurl{find_certificates_low.py}}, which solves the linear system for the coefficients of the multipliers $A_{ji}$ with $\deg(A_{ji}E_i)\le D$, for $D=6,9,7$, in exact rational arithmetic (26 s in total).
+
+\subsection{Searching for companion certificates}\label{subsec:searchcomp}
+For fixed $(k,v)$, identity \eqref{eq:certid} is linear in the coefficients of $P_1,\dots,P_{2k}$. We choose a finite set of candidate monomials for each $P_i$, a \emph{box}, and solve for the unknown coefficients, which are rational functions of $w$; the multiplier $D_{k,v}(w)$ is a common denominator of the solution. The program \repo{certificates/companions/search/find_companion.py} does this in four steps, all modulo primes $p<2^{61}$. Nothing in these steps is used by the checkers.
+\begin{enumerate}
+\item \emph{Support.} The box of \repo{certificates/companions/search/box.py} allows, in $P_i$, exponents at most $0$ for $a_i$, at most $1$ for $a_{i\pm1}$ and $a_0$, a slowly growing bound for $a_{2k}$ and at most $2$ otherwise, with total degree at most $i+4$. These bounds were read off the solutions for $k\le5$. The linear system is solved once at a random value $w_0$ by sparse column echelon elimination (\texttt{ech.c}). The solution produced uses only linearly independent columns, so on its \emph{support}, the set of monomials where it is nonzero, the solution is unique.
+\item \emph{Lifting.} On the support, \texttt{lift.c} computes the power series of the solution in $t=w-w_0$, in the manner of Dixon's $p$-adic lifting \cite{Dixon82}: the echelon form at $w_0$ is computed once, and every further coefficient of the series costs one sparse triangular solve.
+\item \emph{Multiplier.} Padé approximation of four random linear combinations of the series gives the common denominator modulo $p$ (\texttt{pade.py}). Three primes and rational reconstruction give $D_{k,v}\in\Z[w]$, and the program checks that the result is the same with two primes as with three.
+\item \emph{Numerators.} The series multiplied by $D_{k,v}(w_0+t)$ must be a polynomial; \texttt{lift.c} checks that at least twenty orders beyond its degree vanish, and shifts it back to powers of $w$. Three primes are combined by the Chinese remainder theorem with rational reconstruction (\texttt{crt.py}). Any common denominator of the coefficients is moved into the multiplier.
+\end{enumerate}
+\begin{center}
+\small
+\begin{tabular}{clrrrr}
+\toprule
+$k$ & $u$ & box & support & $\deg D_{k,v}$ & time\\
+\midrule
+4 & $1$ & 28\,360 & 1\,668 & 10 & 2 s\\
+4 & $w$ & 28\,360 & 1\,630 & 14 & 2 s\\
+5 & $1$ & 284\,603 & 14\,511 & 25 & 69 s\\
+5 & $w$ & 284\,603 & 14\,504 & 42 & 73 s\\
+6 & $1$ & --- & 111\,245 & 91 & 19 min\\
+6 & $w$ & --- & 111\,545 & 114 & 20 min\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k=6$ the box with total degree at most $i+5$ has $3.2$ million columns, more than a single elimination handles in the available memory, so the supports were obtained in stages. The support for $u=1$ came from a search in a smaller box. The support for $u=w$ was obtained by solving on the $578\,461$ monomials at distance at most one from the support for $u=1$. Both are stored in \repo{certificates/companions/search} and passed to the program with the option \texttt{--support}. Most of the time for $k=6$ is spent on the series: $512$ terms are needed, because the numerators have degree up to $210$.
+
+The certificate for $k=3$ holds for generic $u$. It was found in the same way, with two-variable interpolation in $(w,u)$ in place of the lifting step; the programs are in \repo{certificates/companions/search/generic_u}.

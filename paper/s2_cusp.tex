@@ -1,27 +1,25 @@
-\section{Cusp obstructions and specialization}\label{sec:cusp}
+\section{Cusp obstructions and finite specialization}\label{sec:cusp}
 
-\subsection{Cusp coefficients}
-We use the asymptotic theorem of Vlasenko and Zwegers \cite[Theorem~2.3 and Corollary~3.2]{VZ11}; theorem numbering refers to the arXiv version. Write $F_{A,B,C}$ for \eqref{eq:nahm} with $T_r$ replaced by a positive definite rational matrix $A$. Let $Q_j\in(0,1)$ solve
+This section turns modularity into polynomial equations for the shift vector $B$ and proves the algebraic lemmas used to solve them. \Cref{subsec:cuspcoeffs} recalls the asymptotic expansion of a Nahm sum near $q=1$ and gives a finite procedure for its coefficients. \Cref{subsec:degree} bounds their degrees in $B$. \Cref{subsec:transfer} shows how a computation over a finite field bounds the number of rational solutions, and \cref{subsec:traces} describes the certificates that carry out that computation.
+
+\subsection{Cusp coefficients}\label{subsec:cuspcoeffs}
+We use the asymptotic theorem of Vlasenko and Zwegers \cite[Theorem~2.3 and Corollary~3.2]{VZ11}; theorem numbers refer to the arXiv version. Let $A$ be a symmetric positive definite rational $r\times r$ matrix and write $F_{A,B,C}$ for \eqref{eq:nahm} with $T_r$ replaced by $A$. The \emph{saddle point} is the unique solution $Q=(Q_1,\dots,Q_r)\in(0,1)^r$ of
 \[
-1-Q_i=\prod_{j=1}^rQ_j^{A_{ij}},\qquad \xi_i=\frac{Q_i}{1-Q_i},\qquad M=(A+\diag\xi)^{-1}.
+1-Q_i=\prod_{j=1}^rQ_j^{A_{ij}}\qquad(1\le i\le r).
 \]
-There is a unique such solution. With $q=e^{-\varepsilon}$ and $\varepsilon\downarrow0$, their expansion has the form
+Put $\xi_i=Q_i/(1-Q_i)$ and $M=(A+\diag\xi)^{-1}$, a positive definite matrix. With $q=e^{-\varepsilon}$ and $\varepsilon\downarrow0$, the Nahm sum has an asymptotic expansion
 \begin{equation}\label{eq:asymp}
 F_{A,B,C}(e^{-\varepsilon})\sim e^{\alpha/\varepsilon}\beta e^{-(C+\gamma_0)\varepsilon}\bigl(1+c_1\varepsilon+c_2\varepsilon^2+c_3\varepsilon^3+\cdots\bigr),
 \end{equation}
-where $\beta>0$, $\gamma_0=r/24+\sum_i\xi_i/12$, and $\alpha=\sum_i(L(1)-L(Q_i))$. Here $L(x)=\Li_2(x)+\frac12\log x\log(1-x)$ is the Rogers dilogarithm and $\Li_2(x)=\sum_{n\ge1}x^n/n^2$ for $0<x<1$. The constants $c_j$ are Gaussian moments specified below.
+where $\beta>0$, $\gamma_0=r/24+\sum_i\xi_i/12$ and $\alpha=\sum_i(L(1)-L(Q_i))$. Here $L(x)=\Li_2(x)+\frac12\log x\log(1-x)$ is the Rogers dilogarithm, with $\Li_2(x)=\sum_{n\ge1}x^n/n^2$ for $0<x<1$. The constants $c_j$ depend polynomially on $B$ and are described below.
 
-At a cusp, a nonzero modular function has an exponential leading term and exponentially small relative corrections. Comparing this with \eqref{eq:asymp} gives the necessary conditions
+Suppose that $F_{A,B,C}$ is a nonzero modular function. Its behaviour as $q\to1$ is governed by the cusp $\tau=0$: after the modular transformation $\tau\mapsto-1/\tau$ it becomes a Laurent series in a power of $e^{-4\pi^2/\varepsilon}$. Such a function has the form $e^{\alpha'/\varepsilon}(\beta'+O(e^{-\delta/\varepsilon}))$ with $\delta>0$, so all power-law corrections in $\varepsilon$ vanish. Comparing with \eqref{eq:asymp}, the series $e^{-(C+\gamma_0)\varepsilon}(1+c_1\varepsilon+\cdots)$ must equal $1$. Taking logarithms, its \emph{cumulants} must vanish:
 \begin{equation}\label{eq:cuspcond}
 C=c_1-\gamma_0,\qquad \kappa_2:=c_2-\tfrac12c_1^2=0,\qquad \kappa_3:=c_3-c_1c_2+\tfrac13c_1^3=0.
 \end{equation}
-The same comparison shows that a modular Nahm sum in this setting has weight zero. Conditions \eqref{eq:cuspcond} are only necessary; we make no sufficiency claim for truncated cusp expansions.
+In general, $\kappa_j$ denotes the coefficient of $\varepsilon^j$ in $\log(1+c_1\varepsilon+c_2\varepsilon^2+\cdots)$. The same comparison shows that a modular Nahm sum has weight zero. The conditions \eqref{eq:cuspcond} are necessary for modularity, not sufficient.
 
-We now give the finite procedure used to compute the coefficients, for general rank $r$ and truncation order $N$. Let $X=(X_1,\dots,X_r)$ be a centred real Gaussian vector with covariance matrix $M$. Define polynomials
-\[
-P_1(x)=x,\qquad P_{n+1}(x)=x(1+x)P_n'(x),
-\]
-so that $P_n(\xi_i)=\Li_{1-n}(Q_i)$. Let $\mathcal B_j$ be the Bernoulli numbers defined by $t/(e^t-1)=\sum_{j\ge0}\mathcal B_jt^j/j!$, so $\mathcal B_1=-\frac12$. For $1\le k\le 2N$, put
+We now give a finite procedure for $c_1,\dots,c_N$. Let $X=(X_1,\dots,X_r)$ be a centred Gaussian random vector with covariance matrix $M$, and write $\E$ for expectation. Define polynomials by $P_1(x)=x$ and $P_{n+1}(x)=x(1+x)P_n'(x)$, so that $P_n(\xi_i)=\Li_{1-n}(Q_i)=\sum_{s\ge1}s^{n-1}Q_i^s$. Let $\mathcal B_j$ be the Bernoulli numbers, defined by $t/(e^t-1)=\sum_{j\ge0}\mathcal B_jt^j/j!$; thus $\mathcal B_1=-\frac12$. For $1\le k\le 2N$ and $B=(b_1,\dots,b_r)$ put
 \[
 H_k(X)=\one_{k=1}\sum_{i=1}^r\Bigl(b_i+\frac{\xi_i}2\Bigr)X_i-\sum_{i=1}^r\sum_{\substack{g\ge3,\ 0\le j\le g\\ g+j-2=k}}\frac{\mathcal B_j}{j!\,(g-j)!}P_{g-1}(\xi_i)X_i^{g-j},
 \]
@@ -29,43 +27,45 @@ where $\one_{k=1}$ is $1$ for $k=1$ and $0$ otherwise. Define $D_0=1$ and
 \[
 D_\ell=\frac1\ell\sum_{k=1}^\ell kH_kD_{\ell-k}\quad(1\le \ell\le2N),\qquad c_j=\E[D_{2j}(X)]\quad(1\le j\le N).
 \]
-This is coefficient extraction from $\exp\bigl(\sum_{k=1}^{2N}H_kh^k\bigr)$ with $h=\sqrt\varepsilon$.
+In other words, $D_\ell$ is the coefficient of $h^\ell$ in $\exp\bigl(\sum_{k=1}^{2N}H_kh^k\bigr)$, and $h=\sqrt\varepsilon$.
 
-The Gaussian moments are determined without integration. If $\mu(a)=\E\bigl[\prod_{j=1}^rX_j^{a_j}\bigr]$, then $\mu(0)=1$, moments of odd total degree vanish, and, whenever $a_i>0$,
+The Gaussian expectations are computed without integration. For $a\in\Z_{\ge0}^r$ put $\mu(a)=\E\bigl[\prod_jX_j^{a_j}\bigr]$. Then $\mu(0)=1$, $\mu(a)=0$ when $a_1+\cdots+a_r$ is odd, and, for any $i$ with $a_i>0$,
 \[
 \mu(a)=\sum_{j=1}^r(a_j-\delta_{ij})M_{ij}\,\mu(a-e_i-e_j),
 \]
-where terms with zero prefactor are omitted.
+where terms with zero prefactor are omitted. This is integration by parts for the Gaussian density.
+
+In our applications $A=T_r$, and the saddle point and $M$ have coordinates in the number field $K=\Q(t)$, $t=1-\cos(\pi/(r+2))$; indeed $Q_r=t$, and the saddle equations determine the other coordinates rationally from it. Hence $c_1-\gamma_0$, $\kappa_2$ and $\kappa_3$ are polynomials in $b_1,\dots,b_r$ with coefficients in $K$. Writing each coefficient in the basis $1,t,\dots,t^{d-1}$ of $K$, where $d=[K:\Q]$, every such polynomial splits into $d$ \emph{components} with rational coefficients. If $B$ and $C$ are rational, then every component of $\kappa_2$ and $\kappa_3$ vanishes, every nonconstant component of $c_1-\gamma_0$ vanishes, and $C$ equals the constant component of $c_1-\gamma_0$. We call the primitive forms of these rational polynomials the \emph{obstruction polynomials} of rank $r$, and we write $C_0(B)$ for the constant component of $c_1-\gamma_0$, the \emph{first-order scalar}.
 
 \begin{remark}\label{rem:cusp-check}
-The procedure above is the expansion of \cite[Theorem~2.3]{VZ11} written in moment form. In rank three, the resulting saddle point and first-order condition agree with those computed in \cite[Section~4.1]{MW24} (see \cref{app:r3}).
+The procedure above is the expansion of \cite[Theorem~2.3]{VZ11} written in terms of moments. In rank three, the resulting saddle point and first-order condition agree with those computed in \cite[Section~4.1]{MW24} (see \cref{app:r3}).
 \end{remark}
 
-\subsection{Degree control}
+\subsection{Degree control}\label{subsec:degree}
 
-\begin{lemma}[Degree of a logarithmic cusp coefficient]\label{lem:degree}
+\begin{lemma}[Degree of a cumulant]\label{lem:degree}
 In every rank, the coefficient $\kappa_j(B)$ of $h^{2j}$ in
 \[
 \log\E\Bigl[\exp\Bigl(\sum_{a\ge1}h^aH_a(X)\Bigr)\Bigr]
 \]
-has total degree at most $j+1$ in $B$. In particular, $c_1-\gamma_0$, $\kappa_2$ and $\kappa_3$ have degrees at most two, three and four, respectively.
+is a polynomial of total degree at most $j+1$ in $B$. In particular, $c_1-\gamma_0$, $\kappa_2$ and $\kappa_3$ have degrees at most two, three and four.
 \end{lemma}
 
 \begin{proof}
-The only $B$-dependent term in the exponent is $h\sum_ib_iX_i$. By the definition of $H_a$, every other monomial of order $h^a$ has Gaussian degree at most $a+2$. Expand a Gaussian moment as a sum over pairings, drawing one edge for each pair of Gaussian factors. Taking the logarithm cancels the disconnected pairing graphs, by the moment--cumulant formula.
+The only term of the exponent that depends on $B$ is $h\sum_ib_iX_i$. Every other monomial of order $h^a$ has degree at most $a+2$ in $X$, by the definition of $H_a$. Expand each Gaussian moment by Wick's formula as a sum over pairings of the Gaussian factors, and represent a pairing as a graph whose vertices are the factors of the exponent and whose edges are the pairs. Taking the logarithm keeps exactly the connected graphs, by the moment--cumulant formula.
 
-Consider a surviving connected graph with $\ell$ vertices from $h\sum_ib_iX_i$ and $s$ other vertices, of orders $a_1,\dots,a_s$ and Gaussian degrees $d_1,\dots,d_s$. It has $(\ell+\sum_id_i)/2$ edges, and since it is connected this number is at least $\ell+s-1$. Since $d_i\le a_i+2$,
+Consider a connected graph with $\ell$ vertices from $h\sum_ib_iX_i$ and $s$ other vertices, of orders $a_1,\dots,a_s$ in $h$ and degrees $d_1,\dots,d_s$ in $X$. It has $(\ell+\sum_id_i)/2$ edges, and since it is connected this number is at least $\ell+s-1$. Using $d_i\le a_i+2$,
 \[
 \ell\le\sum_i(d_i-2)+2\le\sum_ia_i+2.
 \]
-The graph contributes to $h^{2j}$ only if $\ell+\sum_ia_i=2j$, and therefore $\ell\le j+1$. The degree in $B$ is $\ell$. Subtracting the $B$-independent quantity $\gamma_0$ does not affect the first-order bound.
+The graph contributes to $h^{2j}$ only if $\ell+\sum_ia_i=2j$, and therefore $\ell\le j+1$. Its degree in $B$ is $\ell$. Subtracting the constant $\gamma_0$ does not change the bound for $c_1-\gamma_0=\kappa_1-\gamma_0$.
 \end{proof}
 
-\subsection{Transfer from a finite field}
-The following criterion replaces an elimination over $\Q$ by one over a prime field. Its hypothesis on highest homogeneous parts excludes the loss of solutions at infinity; an affine calculation at a single prime would not suffice.
+\subsection{Transfer from a finite field}\label{subsec:transfer}
+The obstruction polynomials of a given rank generate an ideal $I\subseteq\Q[X]$, and the rational solutions $B$ are among its zeros. The following two lemmas reduce the determination of all zeros to an upper bound for $\dim_\Q\Q[X]/I$, and allow that bound to be computed modulo a prime. The hypothesis on highest homogeneous parts in \cref{lem:transfer} prevents solutions from escaping to infinity under reduction; an affine computation at a single prime would not suffice.
 
 \begin{lemma}[Finite specialization]\label{lem:transfer}
-Let $f_1,\dots,f_s\in\Z[X_1,\dots,X_n]$ be nonzero polynomials, and let $f_i^{\mathrm{top}}$ be the homogeneous part of $f_i$ of highest total degree. Let $p$ be a prime, and let a bar denote reduction modulo $p$. Write $X=(X_1,\dots,X_n)$ and suppose that
+Let $f_1,\dots,f_s\in\Z[X_1,\dots,X_n]$ be nonzero polynomials, let $p$ be a prime, and let a bar denote reduction modulo $p$. Write $X=(X_1,\dots,X_n)$ and suppose that
 \[
 \F_p[X]/\bigl(\overline{f_1^{\mathrm{top}}},\dots,\overline{f_s^{\mathrm{top}}}\bigr)\quad\text{is finite-dimensional.}
 \]
@@ -76,9 +76,42 @@ If $d=\dim_{\F_p}\F_p[X]/(\bar f_1,\dots,\bar f_s)$, then
 \end{lemma}
 
 \begin{proof}
-Put $R=\Z_{(p)}$, the ring of rational numbers whose denominators are not divisible by $p$. By hypothesis, for some $N$ the degree-$N$ monomial multiples of the $\overline{f_i^{\mathrm{top}}}$ span all homogeneous polynomials of degree $N$ over $\F_p$. The corresponding integer coefficient matrix therefore has a maximal minor that is a unit in $R$, so every monomial of degree $N$ is an $R$-linear combination of monomial multiples of the $f_i^{\mathrm{top}}$. Replacing each top part by $f_i$ expresses that monomial, modulo $(f_1,\dots,f_s)$, in terms of monomials of smaller degree. By induction,
+Let $R=\Z_{(p)}$ be the ring of rational numbers whose denominators are prime to $p$. By hypothesis there is an $N$ such that the products of the $\overline{f_i^{\mathrm{top}}}$ with monomials span all homogeneous polynomials of degree $N$ over $\F_p$. The corresponding integer coefficient matrix therefore has a maximal minor that is a unit in $R$, so every monomial of degree $N$ is an $R$-linear combination of monomial multiples of the $f_i^{\mathrm{top}}$. Replacing each top part by $f_i$ expresses that monomial, modulo $(f_1,\dots,f_s)$, in terms of monomials of smaller degree. The same holds in every degree $\ge N$, so by induction
 \[
-A=R[X]/(f_1,\dots,f_s)
+\mathcal A=R[X]/(f_1,\dots,f_s)
 \]
-is generated as an $R$-module by the monomials of degree less than $N$. Choose lifts to $A$ of a basis of $A/pA\cong\F_p[X]/(\bar f_1,\dots,\bar f_s)$. By Nakayama's lemma these $d$ elements generate $A$ over the local ring $R$. Tensoring with $\Q$ proves the bound.
+is generated as an $R$-module by the monomials of degree less than $N$. Choose lifts to $\mathcal A$ of a basis of $\mathcal A/p\mathcal A\cong\F_p[X]/(\bar f_1,\dots,\bar f_s)$. By Nakayama's lemma these $d$ elements generate $\mathcal A$ over the local ring $R$. Tensoring with $\Q$ proves the bound.
 \end{proof}
+
+\begin{lemma}[Counting zeros]\label{lem:count}
+Let $I\subseteq\Q[X_1,\dots,X_n]$ be an ideal with $\dim_\Q\Q[X]/I\le N$, and suppose that $I$ has $N$ distinct zeros $P_1,\dots,P_N\in\Q^n$. Then these are all the zeros of $I$ in $\C^n$, $\dim_\Q\Q[X]/I=N$, and $I$ is the ideal of all polynomials vanishing at $P_1,\dots,P_N$. In particular $I$ is radical.
+\end{lemma}
+
+\begin{proof}
+For distinct points there are polynomials $\delta_1,\dots,\delta_N$ with $\delta_j(P_i)=\delta_{ij}$ (products of linear forms separating the points). Hence the evaluation map $\Q[X]/I\to\Q^N$, $f\mapsto(f(P_1),\dots,f(P_N))$, is surjective, so $N\le\dim_\Q\Q[X]/I\le N$ and the map is an isomorphism. Its kernel, the ideal of the points modulo $I$, is therefore zero. If $P'\in\C^n$ were a further zero, the same argument over $\C$ would give a surjection from $\C[X]/I\C[X]$, of dimension $N$, onto $\C^{N+1}$, which is impossible.
+\end{proof}
+
+\subsection{Certificates for quotient dimensions}\label{subsec:traces}
+To apply \cref{lem:transfer} one needs an upper bound for $\dim_{\F_p}\F_p[X]/\bar I$, where $\bar I=(\bar f_1,\dots,\bar f_s)$. We recall the standard notions \cite{CLO}. A \emph{monomial order} is a total order on the monomials $X^a=X_1^{a_1}\cdots X_n^{a_n}$ that is compatible with multiplication and in which $1$ is the smallest monomial. We use the \emph{degree reverse lexicographic order}: $X^a>X^b$ if $\sum a_i>\sum b_i$, or if the degrees are equal and the last nonzero entry of $a-b$ is negative. The \emph{leading monomial} $\LM(g)$ of a nonzero polynomial $g$ is its largest monomial with nonzero coefficient. Given polynomials $g_1,\dots,g_t$, a monomial is \emph{standard} if no $\LM(g_j)$ divides it.
+
+\begin{lemma}[Standard monomials]\label{lem:stdmon}
+Let $k$ be a field and let $g_1,\dots,g_t$ be nonzero elements of an ideal $J\subseteq k[X]$. If only finitely many monomials are standard for $g_1,\dots,g_t$, then $\dim_kk[X]/J$ is at most their number.
+\end{lemma}
+
+\begin{proof}
+We show that the standard monomials span $k[X]/J$. If some polynomial were not congruent modulo $J$ to a combination of standard monomials, choose one, $f$, whose largest non-standard monomial $X^a$ is as small as possible; the monomial order is a well-order, so this is possible. Some $\LM(g_j)$ divides $X^a$, and subtracting a suitable multiple $cX^bg_j$ from $f$ removes $X^a$ while introducing only smaller monomials. The result is congruent to $f$ and has a smaller largest non-standard monomial, a contradiction.
+\end{proof}
+
+\Cref{lem:stdmon} does not require $g_1,\dots,g_t$ to be a Gröbner basis; it only requires each $g_j$ to lie in $J$. This makes the following certificate easy to check.
+
+\begin{definition}[Traced certificate]\label{def:trace}
+Let $\bar f_1,\dots,\bar f_s\in\F_p[X]$ be nonzero. Put $g_i=\bar f_i/\mathrm{lc}(\bar f_i)$ for $1\le i\le s$, where $\mathrm{lc}$ denotes the coefficient of the leading monomial. A \emph{traced certificate} is a list of further polynomials $g_{s+1},\dots,g_T$, each given by data $(a,b,c,X^\alpha,X^\beta,(q_l)_{l})$ with $a,b,l$ smaller than the index $k$ of the polynomial, such that
+\[
+g_k=c\Bigl(X^\alpha g_a-X^\beta g_b-\sum_lq_lg_l\Bigr),
+\]
+together with a list of indices of final polynomials.
+\end{definition}
+
+By induction on $k$, every $g_k$ lies in $\bar I$. The bound of \cref{lem:stdmon} for the final polynomials is therefore checked by recomputing each $g_k$ from its data, which needs only multiplication and subtraction of polynomials, and then counting standard monomials. Nothing about how the data were found is used.
+
+Such data are produced by Buchberger's algorithm \cite{CLO} with a record of its steps. For each pair $(a,b)$ of current basis elements the algorithm forms the \emph{S-polynomial} $X^\alpha g_a-X^\beta g_b$, where $X^\alpha\LM(g_a)=X^\beta\LM(g_b)$ is the least common multiple of the two leading monomials. It then divides by the current basis, obtaining quotients $q_l$ and a remainder. A nonzero remainder, scaled by $c$ to have leading coefficient one, becomes a new element; the quotients and the pair are exactly the data of \cref{def:trace}. We use the criteria of Gebauer and Möller \cite{GM88} to discard pairs whose S-polynomials are known to reduce to zero, and we process pairs in order of increasing degree of the least common multiple. \Cref{subsec:searchgb} gives the sizes and running times of the certificates used in \cref{sec:low}.

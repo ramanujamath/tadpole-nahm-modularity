@@ -3,6 +3,7 @@
 \usepackage[a4paper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
@@ -36,8 +37,14 @@
 \newcommand{\qbin}[2]{\begin{bmatrix}#1\\#2\end{bmatrix}_q}
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\Li}{\operatorname{Li}}
-\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\LM}{\operatorname{LM}}
 \def\UrlBreaks{\do\_\do\/\do\-}
+% links into the data repository: \repo{path} prints the path and links to it on GitHub
+\newcommand{\repourl}{https://github.com/ramanujamath/tadpole-nahm-modularity/blob/main/}
+\newcommand{\repo}[1]{\href{\repourl#1}{\nolinkurl{#1}}}
+% \repolink{path}{text}: a link to a file in the repository, displayed as text
+\newcommand{\repolink}[2]{\href{\repourl#1}{#2}}
+\setlength{\emergencystretch}{3em}
 
 \begin{document}
 
@@ -46,10 +53,14 @@
 \author{}
 
 \subjclass[2020]{Primary 11P84, 11F03; Secondary 33D15, 05E05, 13P10}
-\keywords{Nahm sums, tadpole Cartan matrix, modular functions, Rogers--Ramanujan type identities, Hall--Littlewood polynomials, Wronskians, asymptotic expansions, Gr\"obner bases}
+\keywords{Nahm sums, tadpole Cartan matrix, modular functions, Rogers--Ramanujan type identities, Hall--Littlewood polynomials, Wronskians, asymptotic expansions, Gr\"obner bases, certificates}
 
 \begin{abstract}
-For the tadpole matrix $T_r$ we study the set $\M_r$ of rational pairs $(B,C)$ for which the Nahm sum $F_{r,B,C}$ is a modular function. We determine $\M_r$ completely for $r=2,3,4,5,7,9$, where it has $5,6,8,9,12,15$ elements, respectively, and we show that $\M_6$ has at most nine elements; no bound on the size or denominators of $B$ and $C$ is assumed. The modular examples in ranks three, four and five were known, and our contribution there is exhaustiveness. Necessity follows from the vanishing of cumulants in the Vlasenko--Zwegers asymptotic expansion at a cusp, combined with exact elimination; in ranks seven and nine we transfer a finite-field dimension bound to $\Q$ by means of a criterion on highest homogeneous parts. In every odd rank $r=2m+1$ the classifications suggest a family of $3(m+1)$ modular pairs. We prove a companion Wronskian identity for these pairs at the indices $k\in\{0,1,\dots,6,m\}$ using Hall--Littlewood identities of Bartlett and Warnaar together with exact telescoping certificates. Consequently, all proposed pairs are modular through rank fifteen, and every odd rank $r\ge 15$ has at least twenty-four. We also develop a boundary calculus valid for all indices: an explicit finite kernel, an affine folding formula, and a reduction of every boundary shift to the first $m+1$ shifts with coefficients in $\Z[q]$, which form a minimal basis when the Hall--Littlewood variables are free. A polynomial recurrence relates the coefficients to $q$-Fibonacci polynomials. We formulate a local identity that would complete the companion induction, and an even-rank analogue of the odd-rank conjecture, together with even-rank Wronskian identities that would complete the classification in rank six. We prove these identities in one even sector for the first six indices, using a type-B identity of Bartlett and Warnaar, and test the rest up to rank fourteen.
+A Nahm sum is a $q$-hypergeometric multiple series attached to a positive definite matrix $A$, a vector $B$ and a scalar $C$. For the tadpole matrix $T_r$ we study the set $\M_r$ of rational pairs $(B,C)$ for which the Nahm sum is a modular function. We determine $\M_r$ completely for $r=2,3,4,5,7,9$, where it has $5,6,8,9,12,15$ elements, and we show that $\M_6$ has at most nine elements. No bound on the size or the denominators of $B$ and $C$ is assumed. The modular examples in ranks three, four and five were known; there our contribution is that the lists are complete. The necessary conditions come from the asymptotic expansion of Vlasenko and Zwegers at a cusp, which turns modularity into polynomial equations for $B$. These are solved by exact elimination, and in ranks two, six, seven and nine a criterion on highest homogeneous parts transfers a dimension bound from a finite field to $\Q$.
+
+In every odd rank $r=2m+1$ the classifications suggest a family of $3(m+1)$ modular pairs. We prove a companion Wronskian identity for these pairs at the indices $k\in\{0,1,\dots,6,m\}$, using Hall--Littlewood identities of Bartlett and Warnaar and explicit telescoping identities. Consequently every proposed pair is modular through rank fifteen, and every odd rank $r\ge15$ has at least twenty-four. We also develop a boundary calculus valid for all indices, with an explicit finite kernel, an affine folding formula and a reduction of every boundary shift to the first $m+1$ shifts. We state an even-rank analogue of the odd-rank conjecture and prove its first six companion identities in one sector.
+
+Every computer-assisted step is a certificate: a file of explicit polynomial identities, published with the paper, that a short program checks by multiplication and expansion alone. We describe the searches that produce these certificates. All certificates are checked in about two minutes, and the slowest search takes about twenty minutes.
 \end{abstract}
 
 \maketitle
@@ -67,7 +78,7 @@ For the tadpole matrix $T_r$ we study the set $\M_r$ of rational pairs $(B,C)$ f
 \input{sB_verif}
 
 \section*{Data availability}
-The data and programs for the computations described in \cref{app:verification} are available at \url{https://github.com/ramanujamath/tadpole-nahm-modularity} (archived at \href{https://doi.org/10.5281/zenodo.24522137}{doi:10.5281/zenodo.24522137}).
+All certificates and programs are in the repository \url{https://github.com/ramanujamath/tadpole-nahm-modularity}. Paths such as \repo{certificates/rank7/gb_trace.txt.xz} in the text are links to the corresponding files. \Cref{app:verification} explains how to check every certificate with one command.
 
 \input{refs}
 
